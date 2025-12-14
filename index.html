@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Graduation!</title>
+    <meta name="description" content="Congratulations on your graduation!">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="stars"></div>
+    <div class="twinkling"></div>
+
+    <main id="main-container">
+        <div class="center-content">
+            <h1 class="gradient-text">Happy<br>Graduation Akku!</h1>
+            <p class="subtitle">So proud of what you've achieved.</p>
+            <button id="view-all-btn" class="glow-button">View All Wishes</button>
+        </div>
+
+        <!-- Messages will be injected here by JS -->
+        <div id="floating-container"></div>
+
+        <!-- Modal Overlay -->
+        <div id="modal-overlay" class="modal-overlay hidden">
+            <div class="modal-content">
+                <button id="close-modal" class="close-btn">&times;</button>
+                <h2>All Wishes</h2>
+                <div id="messages-grid" class="messages-grid">
+                    <!-- Grid items injected by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
