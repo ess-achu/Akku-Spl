@@ -1,12 +1,13 @@
 const messages = [
-    { text: "Congratulations! You did it!", author: "Sarah" },
-    { text: "So proud of your hard work!", author: "Mike" },
-    { text: "The world is yours now!", author: "Mom & Dad" },
-    { text: "Can't wait to see what you do next.", author: "Jessica" },
-    { text: "Cheers to new beginnings!", author: "Alex" },
-    { text: "You're AMAZING! Happy Graduation!", author: "Sam" },
-    { text: "All those late nights paid off.", author: "Chris" },
-    { text: "Welcome to the real world!", author: "Taylor" },
+    { text: "Congratulations on your graduation mone🫂!!! You’re the weirdest, funniest, most charming human I’ve ever lived with, and I love you for that. Be the otta mind girl always, but also be kind to yourself. Grow, heal, and keep adding colour to everyone’s life,including your own.....So proud of you always 💫", author: "Dr. Kunnuppy" },
+    //{ text: "The world is yours now!", author: "Mom & Dad" },
+    { text: "Congratulations on your convocation You’ve officially upgraded from stressed student to stressed graduate. The struggle was real, but you made it—now let’s celebrate before life asks for experience 😆🎓.love you kuttappii♥️🥰😍", author: "Athulya" },
+    { text: "Congrats, little sis! So incredibly proud of you for graduating; your hard work paid off, and you're a star ready to shine in your next big adventure – the future's yours, go get it!!!!!!!!Love you…….", author: "Anju" },
+    { text: "Congratulations on your graduation Vavee!! Really proud of your milestone. And now moving on to the next chapter: Survival + Graduation at ASP", author: "Krishnan" },
+    { text: "❤️Heyy Champ🫂..uu graduated!!!..Time too party 🥳😘...Next stop : Asp🤭", author: "Gowri" },
+    { text: "Congratulations on your graduation! 🎓 Wishing you success in everything you do ahead", author: "Athul" },
+    { text: "Congratulations on your graduation, this is just the beginning of a beautiful journey, wishing you a bright life as your smile 😊!", author: "Aparna" },
+    { text: "Congratulations on your graduation! 🥳 Wishing you all the best for your future.", author: "Hari" },
 ];
 
 const container = document.getElementById('floating-container');
@@ -27,40 +28,62 @@ function isOverlapping(rect1, rect2) {
     );
 }
 
-// Get center "forbidden" zone (approximate central text area)
+// Get center "forbidden" zone (measure the actual center content)
 function getCenterRect() {
-    // Make the forbidden center zone fairly large to ensure readability
-    const width = Math.min(650, window.innerWidth * 0.85);
-    const height = Math.min(450, window.innerHeight * 0.7);
-    const left = (window.innerWidth - width) / 2;
-    const top = (window.innerHeight - height) / 2;
+    const centerEl = document.querySelector('.center-content');
+    if (!centerEl) {
+        // Fallback if element not found
+        const width = Math.min(650, window.innerWidth * 0.85);
+        const height = Math.min(450, window.innerHeight * 0.7);
+        const left = (window.innerWidth - width) / 2;
+        const top = (window.innerHeight - height) / 2;
+        return { left, top, right: left + width, bottom: top + height };
+    }
 
+    const rect = centerEl.getBoundingClientRect();
+    // Add some padding around the center content
+    const padding = 30;
     return {
-        left: left,
-        top: top,
-        right: left + width,
-        bottom: top + height
+        left: rect.left - padding,
+        top: rect.top - padding,
+        right: rect.right + padding,
+        bottom: rect.bottom + padding
     };
 }
 
 function createMessage(msg, index) {
-    // Dimensions estimation (max-width + padding + border + safety margin)
-    // Card max-width is 280px in CSS. Height varies but usually < 150px.
-    const cardW = 300;
-    const cardH = 160;
+    // Create element first to measure it
+    const el = document.createElement('div');
+    el.classList.add('message-card');
+    el.innerHTML = `
+        <p class="message-text">"${msg.text}"</p>
+        <span class="message-author">- ${msg.author}</span>
+    `;
+
+    // Set initial styles to make it measurable but invisible if needed
+    // (CSS handles opacity: 0 via animation, but we position it offscreen/top-left first)
+    // Actually, we just need to append it to Measure dimensions.
+    // We can allow it to render at 0,0, measure, then move it.
+
+    container.appendChild(el);
+
+    // Measure dimensions
+    const rect = el.getBoundingClientRect();
+    const cardW = rect.width;
+    const cardH = rect.height;
 
     // Try to find a valid position
     let bestPos = null;
-    const maxAttempts = 500; // Try harder to find a spot
+    const maxAttempts = 200; // Increased attempts slightly, though logic is better now
     const centerRect = getCenterRect();
 
     for (let i = 0; i < maxAttempts; i++) {
-        // Random position strictly within viewport minus card size
-        const padding = 10;
+        const padding = 20; // Screen edge padding
         const maxLeft = window.innerWidth - cardW - padding;
         const maxTop = window.innerHeight - cardH - padding;
 
-        if (maxLeft < 0 || maxTop < 0) break; // Screen too small
+        // If card is too big for screen, give up
+        if (maxLeft < padding || maxTop < padding) break;
 
         const tryLeft = random(padding, maxLeft);
         const tryTop = random(padding, maxTop);
@@ -81,16 +104,16 @@ function createMessage(msg, index) {
 
         // 2. Check overlap with other messages
         if (!collision) {
-            for (const rect of placedRects) {
-                // Add breathing room (margin) between cards
+            for (const other of placedRects) {
+                // Add breathing room between cards
                 const margin = 20;
-                const paddedRect = {
-                    left: rect.left - margin,
-                    top: rect.top - margin,
-                    right: rect.right + margin,
-                    bottom: rect.bottom + margin
+                const paddedOther = {
+                    left: other.left - margin,
+                    top: other.top - margin,
+                    right: other.right + margin,
+                    bottom: other.bottom + margin
                 };
-                if (isOverlapping(tryRect, paddedRect)) {
+                if (isOverlapping(tryRect, paddedOther)) {
                     collision = true;
                     break;
                 }
@@ -103,45 +126,35 @@ function createMessage(msg, index) {
         }
     }
 
-    // If we couldn't find a spot, SKIP this message so it doesn't overlap others
-    if (!bestPos) {
+    if (bestPos) {
+        // Place it
+        el.style.left = `${bestPos.left}px`;
+        el.style.top = `${bestPos.top}px`;
+        placedRects.push(bestPos);
+
+        // Animation setup
+        el.style.animationDelay = `${index * 0.2}s`;
+
+        // Gentle bobbing
+        const duration = random(4, 7);
+        const moveY = random(5, 10);
+
+        el.animate([
+            { transform: 'translateY(0px)' },
+            { transform: `translateY(-${moveY}px)` },
+            { transform: 'translateY(0px)' }
+        ], {
+            duration: duration * 1000,
+            iterations: Infinity,
+            easing: 'ease-in-out',
+            direction: 'alternate'
+        });
+
+    } else {
+        // No space found
         console.warn("Could not find space for message:", msg.text);
-        return;
+        el.remove(); // Remove from DOM so it doesn't clutter/overlap at 0,0
     }
-
-    // Only push if we actually placed it
-    placedRects.push(bestPos);
-
-    // Create and append element
-    const el = document.createElement('div');
-    el.classList.add('message-card');
-    el.innerHTML = `
-        <p class="message-text">"${msg.text}"</p>
-        <span class="message-author">- ${msg.author}</span>
-    `;
-
-    el.style.left = `${bestPos.left}px`;
-    el.style.top = `${bestPos.top}px`;
-
-    // Animation
-    el.style.animationDelay = `${index * 0.2}s`;
-
-    // Gentle bobbing
-    const duration = random(4, 7);
-    const moveY = random(5, 10); // Reduced movement to stay within safe zones
-
-    el.animate([
-        { transform: 'translateY(0px)' },
-        { transform: `translateY(-${moveY}px)` },
-        { transform: 'translateY(0px)' }
-    ], {
-        duration: duration * 1000,
-        iterations: Infinity,
-        easing: 'ease-in-out',
-        direction: 'alternate'
-    });
-
-    container.appendChild(el);
 }
 
 // Initialize
