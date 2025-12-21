@@ -1,6 +1,6 @@
 const messages = [
     { text: "Congratulations on your graduation mone🫂!!! You’re the weirdest, funniest, most charming human I’ve ever lived with, and I love you for that. Be the otta mind girl always, but also be kind to yourself. Grow, heal, and keep adding colour to everyone’s life,including your own.....So proud of you always 💫", author: "Dr. Kunnuppy" },
-    { text: "My shuttumani going to make some  special things, congratulations akkumolee👣", author: "Anurag" },
+    { text: "My shuttumani going to make some  special things, congratulations akkumolee👣", author: "👣" },
     { text: "Congratulations on your convocation You’ve officially upgraded from stressed student to stressed graduate. The struggle was real, but you made it—now let’s celebrate before life asks for experience 😆🎓.love you kuttappii♥️🥰😍", author: "Athulya" },
     { text: "Congrats, little sis! So incredibly proud of you for graduating; your hard work paid off, and you're a star ready to shine in your next big adventure – the future's yours, go get it!!!!!!!!Love you…….", author: "Anju" },
     { text: "Congratulations on your graduation Vavee!! Really proud of your milestone. And now moving on to the next chapter: Survival + Graduation at ASP", author: "Krishnan" },
