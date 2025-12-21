@@ -8,6 +8,8 @@ const messages = [
     { text: "Congratulations on your graduation! 🎓 Wishing you success in everything you do ahead", author: "Athul" },
     { text: "Congratulations on your graduation, this is just the beginning of a beautiful journey, wishing you a bright life as your smile 😊!", author: "Aparna" },
     { text: "Congratulations on your graduation! 🥳 Wishing you all the best for your future.", author: "Hari" },
+    // { text: "Congratulations on your graduation mone🫂!!! You’re the weirdest, funniest, most charming human I’ve ever lived with, and I love you for that. Be the otta mind girl always, but also be kind to yourself. Grow, heal, and keep adding colour to everyone’s life,including your own.....So proud of you always 💫", author: "Dr. Kunnuppy" },
+    { text: "Hey, congrats on ur graduation✨ keep cookin🤛🏾", author: "Aswin" },
 ];
 
 const container = document.getElementById('floating-container');
